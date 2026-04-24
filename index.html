@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Now</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="logo" aria-label="Weather Now">
+      <img src="./assets/images/logo.svg" alt="Weather Now" />
+    </a>
+    <div class="units-wrapper">
+      <button class="units-btn" id="unitsBtn" aria-haspopup="true" aria-expanded="false">
+        <img src="./assets/images/icon-units.svg" alt="" />
+        <span>Units</span>
+        <img src="./assets/images/icon-dropdown.svg" alt="" class="chevron" />
+      </button>
+      <div class="units-menu" id="unitsMenu" hidden>
+        <button class="units-toggle-system" id="toggleSystem" data-system="metric">Switch to Imperial</button>
+        <div class="units-group">
+          <p class="units-label">Temperature</p>
+          <button class="unit-option" data-group="temp" data-value="celsius">
+            <span>Celsius (°C)</span><img src="./assets/images/icon-checkmark.svg" alt="" class="check" />
+          </button>
+          <button class="unit-option" data-group="temp" data-value="fahrenheit">
+            <span>Fahrenheit (°F)</span><img src="./assets/images/icon-checkmark.svg" alt="" class="check" />
+          </button>
+        </div>
+        <div class="units-divider"></div>
+        <div class="units-group">
+          <p class="units-label">Wind Speed</p>
+          <button class="unit-option" data-group="wind" data-value="kmh">
+            <span>km/h</span><img src="./assets/images/icon-checkmark.svg" alt="" class="check" />
+          </button>
+          <button class="unit-option" data-group="wind" data-value="mph">
+            <span>mph</span><img src="./assets/images/icon-checkmark.svg" alt="" class="check" />
+          </button>
+        </div>
+        <div class="units-divider"></div>
+        <div class="units-group">
+          <p class="units-label">Precipitation</p>
+          <button class="unit-option" data-group="precip" data-value="mm">
+            <span>Millimeters (mm)</span><img src="./assets/images/icon-checkmark.svg" alt="" class="check" />
+          </button>
+          <button class="unit-option" data-group="precip" data-value="in">
+            <span>Inches (in)</span><img src="./assets/images/icon-checkmark.svg" alt="" class="check" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="title">How's the sky looking today?</h1>
+
+    <form class="search" id="searchForm" autocomplete="off">
+      <div class="search-input-wrap">
+        <img src="./assets/images/icon-search.svg" alt="" class="search-icon" />
+        <input type="text" id="searchInput" placeholder="Search for a place..." aria-label="Search for a place" />
+        <div class="suggestions" id="suggestions" hidden></div>
+      </div>
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <section id="content">
+      <!-- States rendered by JS -->
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
